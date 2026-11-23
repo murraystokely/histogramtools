@@ -8,12 +8,12 @@
 \title{HistogramTools package}
 
 \description{This package provides a number of utility functions for
-  manipulating R's native histogram objects.  The functions are focused
+  manipulating R's native histogram objects.  The functions focus
   on operations that are particularly useful when dealing with large
-  numbers of histograms with identical buckets, such as those exported
-  by cloud telemetry and monitoring systems.  Polynomial histograms,
-  which store the mean and variance of each bucket alongside its count,
-  are supported with a closed-form worst-case information-loss bound
+  numbers of histograms with identical bucket boundaries, such as those
+  exported by cloud telemetry and monitoring systems.  Polynomial
+  histograms, which store the mean and optionally the variance of each
+  bucket alongside its count, are supported with a closed-form worst-case information-loss bound
   and CDF and quantile estimation from the stored moments (see
   \code{\link{PolynomialHistogram}}).  This package also provides a
   \file{HistogramTools.HistogramState} protocol buffer representation of

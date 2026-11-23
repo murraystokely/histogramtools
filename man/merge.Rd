@@ -64,7 +64,7 @@ histogram.  It is normally hidden, but can be viewed using
   are the elementwise sum of the counts of the supplied histograms.
   For polynomial histograms the result is of class
   \code{c("polynomial.histogram", "histogram")} with the pooled
-  \code{means} and \code{variances}.
+  \code{means} and optionally \code{variances}.
   \code{.NewHistogramName} returns a single character string suitable
   for use as the \code{xname} of the merged histogram.
 }

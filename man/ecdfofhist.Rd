@@ -22,7 +22,7 @@
 \description{
 Computes an approximate empirical cumulative distribution function of a
 data set given a binned histogram representation of that dataset, using
-the per-bucket moments when the histogram stores them.
+per-bucket moments when the histogram stores them.
 }
 \usage{
 HistToEcdf(h, \dots)
@@ -31,15 +31,16 @@ HistToEcdf(h, \dots)
 }
 \arguments{
   \item{h}{A histogram object (created by \code{\link[graphics]{hist}})
-    representing a pre-binned dataset on which we'd like to calculate
-    an ECDF, or a polynomial histogram (created by
-    \code{\link{PolynomialHistogram}}) that also stores per-bucket
-    moments.}
+    representing a pre-binned dataset, or a polynomial histogram
+    (created by \code{\link{PolynomialHistogram}}) that also stores
+    per-bucket moments.}
   \item{method}{specifies the interpolation method to be used in call to
-    \code{\link[stats]{approxfun}()}.  Choices are \code{"linear"} or \code{"constant"}.}
+    \code{\link[stats]{approxfun}()}.  Choices are \code{"linear"} or \code{"constant"}.
+    This argument is not used for polynomial histograms.}
   \item{f}{if \code{method="constant"} a number between 0 and 1 inclusive,
     indicating a compromise between left- and right-continuous
-    step functions.  See \code{?approxfun}}
+    step functions.  See \code{?approxfun}.  This argument is not used
+    for polynomial histograms.}
   \item{inverse}{if \code{TRUE} return the inverse Ecdf.}
   \item{\dots}{Unused.}
 }
@@ -53,10 +54,9 @@ HistToEcdf(h, \dots)
   \code{method="linear"}, linear) in between.
 
   For a polynomial histogram each bucket is filled with the
-  maximum-entropy density that has the bucket's stored mean and, when
-  present, variance, so the estimate assumes nothing beyond the stored
-  moments.  A bucket whose stored moments determine its contents
-  exactly (a mean on a bucket edge or a variance of zero, which is a
+  maximum-entropy density that has the bucket's stored moments (mean
+  and optionally variance).  A bucket whose stored moments determine
+  its contents exactly (a mean on a bucket edge or a variance of zero, which is a
   point mass, or the largest feasible variance, which is two atoms on
   the edges) is reconstructed as those atoms.  Because the
   reconstruction has the stored moments, it lies within the envelope of

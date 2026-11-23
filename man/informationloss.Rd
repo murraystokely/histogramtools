@@ -39,8 +39,7 @@ PlotEMDCC(h, main=paste("EMDCC =", EMDCC(h)), \dots)
 }
 \arguments{
   \item{h}{A \code{"histogram"} object (created by
-    \code{\link[graphics]{hist}}) representing a pre-binned dataset on
-    which we'd like to calculate the information loss due to binning,
+    \code{\link[graphics]{hist}}) representing a pre-binned dataset,
     or for \code{EMDCC} a \code{"polynomial.histogram"} object (created
     by \code{\link{PolynomialHistogram}}) that also stores per-bucket
     moments.}
@@ -48,8 +47,8 @@ PlotEMDCC(h, main=paste("EMDCC =", EMDCC(h)), \dots)
     unit interval as \eqn{(\mu - a) / (b - a)} for a bucket
     \eqn{[a, b]}, or \code{NULL} for buckets with no stored moments.}
   \item{tau}{Numeric vector of bucket variances, each rescaled as
-    \eqn{\sigma^2 / (b - a)^2} and at most \eqn{\alpha (1 - \alpha)}, or
-    \code{NULL} for buckets with only the mean stored.}
+    \eqn{\sigma^2 / (b - a)^2}, or \code{NULL} for buckets with only the
+    mean stored.  If present, \eqn{\tau \le \alpha (1 - \alpha)}.}
   \item{arrow.size.scale}{specifies a size scaling factor for the arrow
     illustrating the point of Kolmogorov-Smirnov distance between the
     two e.c.d.fs}

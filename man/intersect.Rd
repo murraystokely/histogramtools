@@ -34,7 +34,7 @@ IntersectHistograms(h1, h2)
   An object of class \code{"histogram"} whose \code{breaks} match those
   of the input histograms and whose \code{counts} are the elementwise
   minimum of the counts in \code{h1} and \code{h2}.  The result is
-  count-only even for polynomial histograms, since the intersection of
+  count-only, even for polynomial histograms, since the intersection of
   two buckets has no defined moments.
 }
 \references{
